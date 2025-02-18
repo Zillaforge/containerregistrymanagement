@@ -1,0 +1,31 @@
+services:
+  registry:
+    image: goharbor/registry-photon:v2.10.0
+    container_name: registry
+    restart: always
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    volumes:
+      - pegasus-cloud-harbor-data:/storage:z
+      - ./common/config/registry/:/etc/registry/:z
+      - type: bind
+        source: ./harbor_data/secret/registry/root.crt
+        target: /etc/registry/root.crt
+      - type: bind
+        source: ./common/config/shared/trust-certificates
+        target: /harbor_cust_cert
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.120.0
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:  
+  pegasus-cloud-harbor-data:
+    name: pegasus-cloud-harbor-data
+    external: true

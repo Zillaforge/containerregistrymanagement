@@ -1,0 +1,85 @@
+package api
+
+import (
+	cnt "ContainerRegistryManagement/constants"
+	"ContainerRegistryManagement/controllers/api"
+	util "ContainerRegistryManagement/utility"
+	"fmt"
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
+	"pegasus-cloud.com/aes/containerregistrymanagementclient/crm"
+	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
+	tkErr "pegasus-cloud.com/aes/toolkits/errors"
+	"pegasus-cloud.com/aes/toolkits/tracer"
+	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+)
+
+type (
+	// VerifyTagInput
+	VerifyTagInput struct {
+		ProjectID      string
+		RepositoryName string
+		TagName        string
+		_              struct{}
+	}
+)
+
+func VerifyTag(c *gin.Context) {
+	var (
+		input      = &VerifyTagInput{}
+		err        error
+		requestID      = util.MustGetContextRequestID(c)
+		funcName       = tkUtils.NameOfFunction().Name()
+		statusCode int = http.StatusOK
+	)
+
+	f := tracer.StartWithGinContext(c, funcName)
+	defer f(tracer.Attributes{
+		"input":      &input,
+		"error":      &err,
+		"statusCode": &statusCode,
+	})
+	projectID, err := api.RetrieveProject(c, c.Param(cnt.ParamProjectID))
+	if err != nil {
+		statusCode = http.StatusInternalServerError
+		util.ResponseWithType(c, statusCode, err)
+		return
+	}
+	input.RepositoryName = c.Param(cnt.ParamRepositoryName)
+	input.TagName = c.Param(cnt.ParamTagName)
+
+	listTagsInput := &pb.ListTagsInput{
+		ListInput: &pb.ListInput{
+			Limit:  1,
+			Offset: 0,
+			Where:  []string{fmt.Sprintf("tags=%s", input.TagName)},
+		},
+		RegistryName:   projectID,
+		RepositoryName: input.RepositoryName,
+	}
+	listTagsOutput, listTagsErr := crm.ListTags(listTagsInput, c)
+	if listTagsErr != nil {
+		if e, ok := tkErr.IsError(listTagsErr); ok {
+			switch e.Code() {
+			}
+		}
+		zap.L().With(
+			zap.String(cnt.Controller, "crm.ListTags(...)"),
+			zap.String(cnt.RequestID, requestID),
+			zap.Any("input", listTagsInput),
+		).Error(listTagsErr.Error())
+		statusCode = http.StatusInternalServerError
+		err = tkErr.New(cnt.ControllerInternalServerErr)
+		util.ResponseWithType(c, statusCode, err)
+		return
+	}
+	if listTagsOutput == nil || len(listTagsOutput.Data) == 0 {
+		statusCode = http.StatusNotFound
+		err = tkErr.New(cnt.MidTagNotFoundErr)
+		util.ResponseWithType(c, statusCode, err)
+		return
+	}
+	c.Next()
+}

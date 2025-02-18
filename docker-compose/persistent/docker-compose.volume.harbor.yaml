@@ -1,0 +1,16 @@
+services: 
+  pegauss-cloud-harbor-data:
+    container_name: harbor-data
+    image: ociscloud/debugger:1.0.2
+    volumes:
+      - pegasus-cloud-harbor-data:/mnt
+    networks: 
+      pegasus-cloud-network:
+          ipv4_address: 172.40.0.4
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:
+  pegasus-cloud-harbor-data:
+    name: pegasus-cloud-harbor-data

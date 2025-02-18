@@ -1,0 +1,41 @@
+services:
+  core:
+    image: goharbor/harbor-core:v2.10.0
+    container_name: harbor-core
+    env_file:
+      - ./common/config/core/env
+    restart: always
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETGID
+      - SETUID
+    volumes:
+      - pegasus-cloud-harbor-data:/etc/core/ca/:z
+      - pegasus-cloud-harbor-data:/data/:z
+      - ./common/config/core/certificates/:/etc/core/certificates/:z
+      - type: bind
+        source: ./common/config/core/app.conf
+        target: /etc/core/app.conf
+      - type: bind
+        source: ./harbor_data/secret/core/private_key.pem
+        target: /etc/core/private_key.pem
+      - type: bind
+        source: ./harbor_data/secret/keys/secretkey
+        target: /etc/core/key
+      - type: bind
+        source: ./common/config/shared/trust-certificates
+        target: /harbor_cust_cert
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.114.0
+    environment:
+      - CONFIG_OVERWRITE_JSON=${CONFIG_OVERWRITE_JSON}
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:  
+  pegasus-cloud-harbor-data:
+    name: pegasus-cloud-harbor-data
+    external: true

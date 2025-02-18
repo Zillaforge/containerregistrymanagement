@@ -1,0 +1,764 @@
+openapi: 3.0.0
+info:
+  title: Container Registry Management
+  description: ASUS Enterprise Container Registry Management
+  version: 1.0.0
+  termsOfService: "http://0.0.0.0:8107"
+  contact:
+    email: "osci_admin@asus.com"
+  license:
+    name: "Apache 2.0"
+    url: "http://www.apache.org/licenses/LICENSE-2.0.html"
+servers:
+  - url: http://127.0.0.1:8107/crm/api/v1/
+    description: local develop environment
+tags:
+  - name: "User/System"
+    description: "System RESTful APIs"
+  - name: "User/Registry"
+    description: "User's registry APIs"
+  - name: "User/Repository and Tag"
+    description: "User's repository APIs"
+  - name: "Admin/System"
+    description: "System for Admin REStful APIs"
+  - name: "Admin/Registry"
+    description: "User's registry APIs"
+  - name: "Admin/Repository and Tag"
+    description: "User's repository APIs"
+paths:
+  '/version':
+    get:
+      summary: "版本資訊"
+      tags:
+        - "User/System"
+      responses:
+        200:
+          description: "ok"
+          content:
+            text/plain:
+              schema:
+                $ref: "#/components/schemas/versionOutput"
+  '/scopes':
+    get:
+      summary: 取得系統的能力資訊
+      tags:
+        - "User/System"
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/scopesOutput"
+  
+  ##################
+  #  User/Registry #
+  ##################
+  '/project/{project-id}':
+    get:
+      summary: "取得倉庫資訊"
+      description: "取得倉庫資訊"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Registry"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getRegistryOutput"
+
+  ############################
+  #  User/Repository and Tag #
+  ############################
+  '/repositories':
+    get:
+      summary: "取得公開的映像檔列表"
+      description: "取得公開的映像檔列表"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - name: public
+          in: query
+          description: "是否取得公開的映像檔"
+          schema:
+            type: boolean
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listRepositoriesOutput"
+
+  '/tags':
+    get:
+      summary: "取得公開的映像檔標籤列表"
+      description: "取得公開的映像檔標籤列表"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - name: public
+          in: query
+          description: "是否取得公開的映像檔"
+          schema:
+            type: boolean
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listTagsOutput"
+
+  '/project/{project-id}/repositories':
+    get:
+      summary: "取得映像檔列表"
+      description: "取得映像檔列表"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listRepositoriesOutput"
+
+  '/project/{project-id}/repository/{repository-name}':
+    get:
+      summary: "取得映像檔資訊"
+      description: "取得映像檔資訊"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getRepositoryOutput"
+    put:
+      summary: 修改映像檔資訊
+      description: "修改映像檔資訊"
+      tags:
+        - "User/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateRepositoryInput'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getRepositoryOutput"
+
+    delete:
+      summary: "刪除映像檔"
+      description: "刪除映像檔"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        204:
+          description: "No Content"
+
+  '/project/{project-id}/repository/{repository-name}/tags':
+    get:
+      summary: "取得映像檔標籤列表"
+      description: "取得映像檔標籤列表"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listTagsOutput"
+
+  '/project/{project-id}/repository/{repository-name}/tag/{tag-name}':
+    get:
+      summary: "取得映像檔標籤"
+      description: "取得映像檔標籤"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+        - $ref: '#/components/parameters/path.tagName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getTagOutput"
+
+    delete:
+      summary: "刪除映像檔標籤"
+      description: "刪除映像檔標籤"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+        - $ref: '#/components/parameters/path.tagName'
+      responses:
+        204:
+          description: "No Content"
+  
+  '/repository/{repository-name}/tags':
+    get:
+      summary: "取得映像檔標籤列表"
+      description: "取得映像檔標籤列表"
+      security:
+        - bearerAuth: []
+      tags:
+        - "User/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/query.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listTagsOutput"
+
+  '/admin/system/versions':
+    get:
+      summary: 取得系統完整版本
+      description: 取得系統完整版本
+      security:
+        - bearerAuth: []
+      tags:
+        - Admin/System
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/detailVersion'
+
+  '/admin/system/logs':
+    get:
+      summary: 取得系統 Logs 配置資訊
+      description: 取得系統 Logs 配置資訊
+      security:
+        - bearerAuth: []
+      tags:
+        - Admin/System
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getLogsOutput'
+  
+  '/admin/system/logs/download':
+    get:
+      summary: 下載Log
+      tags:
+        - "Admin/System"
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/downloadLogsInput'
+      responses:
+        '200':
+          description: OK
+  
+  '/admin/projects':
+    get:
+      summary: 列出所有映像檔倉庫
+      tags:
+        - "Admin/Registry"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/query.limit'
+        - $ref: '#/components/parameters/query.offset'
+      responses:
+        '200':
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listRegistriesOutput'
+  
+  '/admin/project/{project-id}':
+    get:
+      summary: 取得單一專案的映像檔倉庫
+      tags:
+        - "Admin/Registry"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getRegistryOutput'
+
+    delete:
+      summary: 刪除單一專案的映像檔倉庫
+      tags:
+        - "Admin/Registry"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+      responses:
+        '204':
+          description: No Content
+          
+
+    put:
+      summary: 修改單一專案的映像檔倉庫
+      tags:
+        - "Admin/Registry"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/updateRegistryInput'
+      responses:
+        '200':
+          description: "ok"
+      
+  '/admin/project/{project-id}/repositories':
+    get:
+      summary: 列出單一專案的的映像檔列表
+      tags:
+        - "Admin/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listRepositoriesOutput"
+
+  '/admin/project/{project-id}/repository/{repository-name}':
+    get:
+      summary: 列出單一專案的單一映像檔
+      tags:
+        - "Admin/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getRepositoryOutput"
+
+    put:
+      summary: 修改單一專案的單一映像檔
+      tags:
+        - "Admin/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      requestBody:
+        content:
+          application/json:
+            schema:
+                $ref: "#/components/schemas/updateRepositoryInput"
+      responses:
+        '200':
+          description: OK
+
+    delete:
+      summary: 刪除單一專案的單一映像檔
+      tags:
+        - "Admin/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        '204':
+          description: No Content
+
+  
+  '/admin/project/{project-id}/repository/{repository-name}/tags':
+    get:
+      summary: 列出單一映像檔標籤列表
+      tags:
+        - "Admin/Repository and Tag"
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/listTagsOutput"
+  '/admin/project/{project-id}/repository/{repository-name}/tag/{tag-name}':
+    get:
+      summary: 列出單一映像檔的單一標籤
+      tags:
+        - "Admin/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+        - $ref: '#/components/parameters/path.tagName'
+      responses:
+        200:
+          description: "ok"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getTagOutput"
+
+    delete:
+      summary: 刪除單一映像檔的單一標籤
+      tags:
+        - "Admin/Repository and Tag"
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/path.projectId'
+        - $ref: '#/components/parameters/path.repositoryName'
+        - $ref: '#/components/parameters/path.tagName'
+      responses:
+        204:
+          description: "No Content"
+
+
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  ##################
+  #    Parameter   #
+  ##################
+  parameters:
+    path.projectId:
+      in: path
+      name: project-id
+      schema:
+        type: string
+      required: true
+      description: IAM Project ID"
+  
+    path.repositoryName:
+      in: path
+      name: repository-name
+      schema:
+        type: string
+      required: true
+      description: 映像檔名稱
+  
+    path.tagName:
+      in: path
+      name: tag-name
+      schema:
+        type: string
+      required: true
+      description: 映像檔標籤名稱
+
+    query.limit:
+      in: query
+      name: limit
+      schema:
+        type: integer
+        default: 100
+      description: |
+         `-1` is all entities
+    
+    query.offset:
+      in: query
+      name: offset
+      schema:
+        type: integer
+        default: 0
+        
+    query.projectId:
+      in: query
+      name: project-id
+      schema:
+        type: string
+
+
+  ##################
+  #     Schema     #
+  ##################
+  schemas:
+    ##################
+    #      Base      #
+    ##################
+    dateTimeAt.info:
+      type: object
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        updatedAt:
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    
+    repository.info:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            name:
+              type: string
+            description:
+              type: string
+            artifactCount:
+              type: integer
+            pullCount:
+              type: integer
+        - $ref: "#/components/schemas/dateTimeAt.info"
+
+    tag.info:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 0.0.2
+        type:
+          type: string
+          example: IMAGE
+        digest:
+          type: string
+          example: sha256:f31de2f30f7c4ea75d1b4d87973a30b6321802b06ca122c3f4e9a3e348dac821
+        extraAttrs:
+          type: object
+          additionalProperties:
+            type: object
+        manifestMediaType:
+          type: string
+          example: application/vnd.docker.distribution.manifest.v2+json
+        mediaType:
+          type: string
+          example: application/vnd.docker.container.image.v1+json
+        size:
+          type: integer
+          example: 71355441
+        pullTime: 
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+        pushTime: 
+          type: string
+          format: date-time
+          description: UTC Time (RFC3339)
+    
+    registry.info:
+      type: object
+      properties:
+        name:
+          type: string
+          format: uuid
+          example: 14735dfa-5553-46cc-b4bd-405e711b223f
+        repoCount:
+          type: integer
+          example: 1
+        storageLimit:
+          type: integer
+          description: -1表示無設限，以Bytes表示
+          example: -1
+        storageUsed:
+          type: integer
+          description: 以Bytes表示
+          example: 71355441
+    
+            
+
+    ##################
+    #     In/Out     #
+    ##################
+    versionOutput:
+      type: string
+      example: v0.1.1
+
+    scopesOutput:
+      type: object
+      properties:
+        default_registry_storage_limit:
+          type: integer
+          example: 10737418240
+    
+    getRegistryOutput:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/registry.info'
+    
+    listRepositoriesOutput:
+      type: object
+      properties:
+        total:
+          type: integer
+        repositories:
+          type: array
+          items:
+            allOf:
+              - $ref: "#/components/schemas/repository.info"
+
+    getRepositoryOutput: 
+      type: object
+      allOf:
+        - $ref: "#/components/schemas/repository.info"
+
+    listTagsOutput:
+      type: object
+      properties:
+        total:
+          type: integer
+        tags:
+          type: array
+          items:
+            allOf:
+              - $ref: "#/components/schemas/tag.info"
+    
+    getTagOutput:
+      type: object
+      allOf:
+        - $ref: "#/components/schemas/tag.info"
+
+    downloadLogsInput:
+      type: object
+      properties:
+        name:
+          type: string
+        from:
+          type: string
+
+    getLogsOutput:
+      type: array
+      items:
+        type: object
+        properties:
+          name:
+            type: string
+          size:
+            type: integer
+          from:
+            type: string
+
+    detailVersion:
+      type: object
+      properties:
+        version:
+          type: string
+          description: 程式版本
+        golangVersion:
+          type: string
+          description: Golang版本
+        modules:
+          type: array
+          description: 使用到的 pegasus modules
+          items:
+            type: string
+        eventPublishes:
+          type: array
+          description: 使用到的 event publishes
+          items:
+            type: string
+        authChains:
+          type: array
+          description: 使用到的 auth chains
+          items:
+            type: string
+      
+    listRegistriesOutput:
+      type: object
+      properties:
+        total:
+          type: integer
+        registires:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/registry.info'
+
+    updateRegistryInput:
+      type: object
+      properties:
+        storageLimit:
+          type: integer
+          description: |
+            `-1`表示無限制
+
+    updateRepositoryInput:
+      type: object
+      properties:
+        description:
+          type: string

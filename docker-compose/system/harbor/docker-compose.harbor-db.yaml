@@ -1,0 +1,28 @@
+services:
+  postgresql:
+    image: goharbor/harbor-db:v2.10.0
+    container_name: harbor-db
+    restart: always
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
+    volumes:
+      - pegasus-cloud-harbor-data:/var/lib/postgresql/data:z
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.115.0
+    env_file:
+      - ./common/config/db/env
+    shm_size: '1gb'
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+volumes:  
+  pegasus-cloud-harbor-data:
+    name: pegasus-cloud-harbor-data
+    external: true

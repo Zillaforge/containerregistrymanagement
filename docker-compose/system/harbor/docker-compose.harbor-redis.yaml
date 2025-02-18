@@ -1,0 +1,21 @@
+services:
+  redis:
+    image: docker.io/bitnami/redis:6.2.11
+    container_name: harbor-redis
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.119.0
+  redis-sentinel:
+    image: docker.io/bitnami/redis-sentinel:6.2.11
+    container_name: harbor-redis-sentinel
+    environment:
+      - REDIS_MASTER_HOST=redis
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.119.1
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network

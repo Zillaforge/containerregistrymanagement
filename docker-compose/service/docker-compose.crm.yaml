@@ -1,0 +1,20 @@
+services:
+  pegasus-cloud-crmserver:
+    image: ociscloud/golang:1.22.4-${PLATFORM:-ubuntu}-amd64
+    container_name: crm-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.114.0
+    working_dir: /home/${CRM_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - ${PWD}/..:/home
+    entrypoint: ["tail", "-f", "/dev/null"]
+    ports:
+      - "5107:5107"
+      - "8107:8107"
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
