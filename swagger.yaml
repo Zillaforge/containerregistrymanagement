@@ -647,7 +647,7 @@ components:
     ##################
     versionOutput:
       type: string
-      example: v0.1.1
+      example: v0.1.2
 
     scopesOutput:
       type: object

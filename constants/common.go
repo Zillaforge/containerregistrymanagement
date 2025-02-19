@@ -9,7 +9,7 @@ const (
 	LowerAbbrName  = "crm"
 
 	Kind                 = PascalCaseName
-	Version              = "0.1.1"
+	Version              = "0.1.2"
 	APIPrefix            = "/" + LowerAbbrName + "/api/"
 	APIVersion           = "v1"
 	GlobalConfigPath     = "etc/ASUS"
