@@ -20,10 +20,10 @@ require (
 	google.golang.org/protobuf v1.36.2
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 	gopkg.in/yaml.v3 v3.0.1
-	pegasus-cloud.com/aes/containerregistrymanagementclient v0.1.2
-	pegasus-cloud.com/aes/meteringtoolkits v0.0.2
-	pegasus-cloud.com/aes/pegasusiamclient v1.8.2
-	pegasus-cloud.com/aes/toolkits v0.4.3
+	pegasus-cloud.com/aes/containerregistrymanagementclient v0.1.3
+	pegasus-cloud.com/aes/meteringtoolkits v0.0.3
+	pegasus-cloud.com/aes/pegasusiamclient v1.8.3
+	pegasus-cloud.com/aes/toolkits v0.4.5
 )
 
 // for local Developement
