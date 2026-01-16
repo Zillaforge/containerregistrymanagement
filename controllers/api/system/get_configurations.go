@@ -9,8 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"gopkg.in/yaml.v3"
-	"pegasus-cloud.com/aes/toolkits/configs"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/configs"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 type Configurations struct {

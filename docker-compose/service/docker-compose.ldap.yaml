@@ -1,0 +1,50 @@
+services:
+  pegasus-cloud-ldapserviceserver:
+    profiles:
+      - ${LDAPSERVICE_DISABLE:-}
+    image: golang:1.22.4-alpine
+    container_name: ldapservice-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.112.0
+    working_dir: /home/${LDAPSERVICE_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - ${PWD}/..:/home
+      - ${PWD}/docker-compose/etc/ldap.yaml:/mnt/ldap.yaml
+    entrypoint:
+      - "sh"
+      - "-c"
+      - |-
+        apk add make libc6-compat && \
+        rm -rf tmp/* && \
+        make RELEASE_MODE=prod go-build && \
+        cp tmp/* /LDAPService && \
+        /LDAPService serve -c /mnt/ldap.yaml
+    ports:
+      - "3891:3891"
+
+
+
+  pegasus-cloud-ldapserviceserver-release:
+    profiles:
+      - ${LDAPSERVICE_RELEASE_DISABLE:-}
+    image: ${OWNER}/ldapservice:0.0.5
+    tty: true
+    container_name: ldapservice-server-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.112.1
+    volumes:
+      - ${PWD}/docker-compose/etc/ldap.yaml:/mnt/ldap.yaml
+    command: ["/LDAPService","serve","-c","/mnt/ldap.yaml"]
+    ports:
+      - "3891:3891"
+    restart: on-failure
+
+
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network

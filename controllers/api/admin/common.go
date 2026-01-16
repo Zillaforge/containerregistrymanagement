@@ -3,7 +3,7 @@ package admin
 import (
 	"context"
 
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
+	"github.com/Zillaforge/containerregistrymanagementclient/pb"
 )
 
 type pagination struct {

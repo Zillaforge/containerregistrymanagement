@@ -1,0 +1,57 @@
+services:
+  pegasus-cloud-crm-proxy-server:
+    profiles:
+      - ${CRM_PROXY_DISABLE:-}  
+    image: golang:1.22.4-alpine
+    tty: true
+    container_name: crm-proxy-server
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.114.2
+    working_dir: /home/${CRM_FOLDER_NAME}
+    environment:
+      - GOPROXY=${GOPROXY}
+    volumes:
+      - ${PWD}/..:/home
+      - ${PWD}/docker-compose/etc/crm.yaml:/mnt/crm.yaml
+      - ${PWD}/docker-compose/etc/crm-proxy.yaml:/mnt/crm-proxy.yaml
+    entrypoint:
+      - "sh"
+      - "-c"
+      - |-
+        apk add make libc6-compat && \
+        rm -rf tmp/* && \
+        make RELEASE_MODE=prod go-build && \
+        cp tmp/* /ContainerRegistryManagement && \
+        /ContainerRegistryManagement -c /mnt/crm.yaml  --proxy-config /mnt/crm-proxy.yaml proxy serve 
+    ports:
+      - "18107:8107"
+
+
+  pegasus-cloud-crm-proxy-server-release:
+    profiles:
+      - ${CRM_PROXY_RELEASE_DISABLE:-}
+    image: ${OWNER}/container-registry-management:0.1.3
+    tty: true
+    container_name: crm-proxy-erver-release
+    networks:
+      pegasus-cloud-network:
+        ipv4_address: 172.40.114.3
+    volumes:
+      - ${PWD}/docker-compose/etc/crm.yaml:/mnt/crm.yaml
+      - ${PWD}/docker-compose/etc/crm-proxy.yaml:/mnt/crm-proxy.yaml
+      - pegasus-cloud-crm-sock:/run
+    command: ["/ContainerRegistryManagement","-c","/mnt/crm.yaml","--proxy-config","/mnt/crm-proxy.yaml","proxy","serve",]
+    ports:
+      - "18107:8107"
+    restart: on-failure
+
+
+networks:
+  pegasus-cloud-network:
+    external: true
+    name: pegasus-cloud-network
+
+volumes:
+  pegasus-cloud-crm-sock:
+    name: pegasus-cloud-crm-sock

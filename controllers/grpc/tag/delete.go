@@ -11,12 +11,12 @@ import (
 
 	"go.uber.org/zap"
 	"google.golang.org/protobuf/types/known/emptypb"
-	cCnt "pegasus-cloud.com/aes/containerregistrymanagementclient/constants"
-	crmCnt "pegasus-cloud.com/aes/containerregistrymanagementclient/constants"
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	cCnt "github.com/Zillaforge/containerregistrymanagementclient/constants"
+	crmCnt "github.com/Zillaforge/containerregistrymanagementclient/constants"
+	"github.com/Zillaforge/containerregistrymanagementclient/pb"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func (m *Method) DeleteTag(ctx context.Context, input *pb.DeleteTagInput) (output *emptypb.Empty, err error) {

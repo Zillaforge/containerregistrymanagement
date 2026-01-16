@@ -6,7 +6,7 @@ import (
 	ctlTag "ContainerRegistryManagement/controllers/grpc/tag"
 
 	"google.golang.org/grpc"
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
+	"github.com/Zillaforge/containerregistrymanagementclient/pb"
 )
 
 func grpcRouters(srv *grpc.Server) {

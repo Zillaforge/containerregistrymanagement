@@ -13,8 +13,8 @@ import (
 
 	"ContainerRegistryManagement/utility"
 
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtil "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtil "github.com/Zillaforge/toolkits/utilities"
 )
 
 type DetailVersionOutput struct {

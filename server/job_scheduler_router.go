@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"reflect"
 
-	"pegasus-cloud.com/aes/toolkits/mviper"
-	"pegasus-cloud.com/aes/toolkits/scheduler"
+	"github.com/Zillaforge/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/scheduler"
 )
 
 const (

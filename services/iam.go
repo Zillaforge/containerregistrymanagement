@@ -2,8 +2,8 @@ package services
 
 import (
 	"github.com/spf13/viper"
-	"pegasus-cloud.com/aes/pegasusiamclient/iam"
-	iamUtil "pegasus-cloud.com/aes/pegasusiamclient/utility"
+	"github.com/Zillaforge/pegasusiamclient/iam"
+	iamUtil "github.com/Zillaforge/pegasusiamclient/utility"
 )
 
 func InitIAM(svcCfg *viper.Viper) (err error) {

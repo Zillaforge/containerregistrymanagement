@@ -11,8 +11,8 @@ services:
       - SETGID
       - SETUID
     volumes:
-      - pegasus-cloud-harbor-data:/etc/core/ca/:z
-      - pegasus-cloud-harbor-data:/data/:z
+      - pegasus-cloud-harbor-data:/etc/core/ca/
+      - pegasus-cloud-harbor-data:/data/
       - ./common/config/core/certificates/:/etc/core/certificates/:z
       - type: bind
         source: ./common/config/core/app.conf

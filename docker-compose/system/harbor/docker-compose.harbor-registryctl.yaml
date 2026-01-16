@@ -12,7 +12,7 @@ services:
       - SETGID
       - SETUID
     volumes:
-      - pegasus-cloud-harbor-data:/storage:z
+      - pegasus-cloud-harbor-data:/storage
       - ./common/config/registry/:/etc/registry/:z
       - type: bind
         source: ./common/config/registryctl/config.yml

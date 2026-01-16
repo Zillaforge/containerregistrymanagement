@@ -8,8 +8,8 @@ import (
 
 	"go.uber.org/zap"
 	"google.golang.org/protobuf/types/known/anypb"
-	"pegasus-cloud.com/aes/pegasusiamclient/pb"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
+	"github.com/Zillaforge/pegasusiamclient/pb"
+	tkErr "github.com/Zillaforge/toolkits/errors"
 )
 
 /*

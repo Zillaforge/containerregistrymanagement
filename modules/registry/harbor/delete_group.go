@@ -8,8 +8,8 @@ import (
 	"fmt"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func (h *HarborProvider) DeleteGroup(ctx context.Context, input *hComm.DeleteGroupInput) (output *hComm.DeleteGroupOutput, err error) {

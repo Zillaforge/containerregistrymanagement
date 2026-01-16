@@ -8,8 +8,8 @@ import (
 	"net/http"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func (h *HarborProvider) DeleteRegistry(ctx context.Context, input *hComm.DeleteRegistryInput) (output *hComm.DeleteRegistryOutput, err error) {

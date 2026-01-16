@@ -1,0 +1,57 @@
+version: 0.0.5
+kind: LDAPService
+ldapservice:
+  instance: LDAPService
+  developer: true
+  host: 0.0.0.0:3891
+  allow_operations: ['*']
+  logger:
+    system_log:
+      path: log/
+      max_size: 10
+      max_backups: 5
+      max_age: 10
+      compress: false
+      mode: info
+      show_in_console: true
+  tls:
+    enable: false
+    cert_path: /var/lib/ASUS/ldapservice/tls/cert.pem
+    key_path: /var/lib/ASUS/ldapservice/tls/cert-key.pem
+  tracer:
+    enable: false
+    host: http://pegasus-cloud-jaeger:14268/api/traces
+    timeout: 10
+authentication:
+  service: myiam
+verification:
+  iam:
+    namespaces: ["ci.asus.com"]
+    service: myiam
+  ldap_proxy:
+    namespaces: []
+    host: ldap://10.78.26.222:3891
+    # account_by_extra 表示從使用者 Extra 欄位的某個 Key 取得第三方 LDAP 驗證的帳號
+    # 可支援多層 Key 如：iservice.hostAccount
+    account_by_extra: iservice.hostAccount
+    # user_dn 為登入時帳號的 DN
+    user_dn: cn=%s,ou=users,dc=cloud-infra,dc=asus,dc=com,dc=tw
+  otp:
+    namespaces: ["isvc.nchc.edu.tw"]
+    secret_key: pwd_otp_secret
+  extended:
+    users:
+    - user_id: eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee
+      account: keystone@openstack.asus.com
+      password: openstack
+      namespace: openstack.asus.com
+      type: password
+services:
+- name: myiam
+  kind: iam
+  hosts: 
+  - pegasus-cloud-iamserver-release:5051
+  tls:
+    enable: false
+    cert_path: /root/server-csr/IAM.pem
+  connection_per_host: 3

@@ -3,6 +3,10 @@ module ContainerRegistryManagement
 go 1.22.4
 
 require (
+	github.com/Zillaforge/containerregistrymanagementclient v0.1.3
+	github.com/Zillaforge/meteringtoolkits v0.0.3
+	github.com/Zillaforge/pegasusiamclient v1.8.3
+	github.com/Zillaforge/toolkits v0.4.5
 	github.com/asaskevich/EventBus v0.0.0-20200907212545-49d423059eef
 	github.com/gin-contrib/cors v1.7.3
 	github.com/gin-gonic/gin v1.10.0
@@ -20,16 +24,13 @@ require (
 	google.golang.org/protobuf v1.36.2
 	gopkg.in/natefinch/lumberjack.v2 v2.2.1
 	gopkg.in/yaml.v3 v3.0.1
-	pegasus-cloud.com/aes/containerregistrymanagementclient v0.1.3
-	pegasus-cloud.com/aes/meteringtoolkits v0.0.3
-	pegasus-cloud.com/aes/pegasusiamclient v1.8.3
-	pegasus-cloud.com/aes/toolkits v0.4.5
 )
 
 // for local Developement
-// replace pegasus-cloud.com/aes/containerregistrymanagementclient => ../containerregistrymanagementclient
+// replace github.com/Zillaforge/containerregistrymanagementclient => ../containerregistrymanagementclient
 
 require (
+	github.com/Zillaforge/pegasusmsgqueueclient v1.5.0 // indirect
 	github.com/ajankovic/xdiff v0.0.1 // indirect
 	github.com/andybalholm/brotli v1.1.0 // indirect
 	github.com/aws/aws-sdk-go v1.54.15 // indirect
@@ -106,5 +107,4 @@ require (
 	golang.org/x/tools v0.21.1-0.20240508182429-e35e4ccd0d2d // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20241015192408-796eee8c2d53 // indirect
 	gopkg.in/ini.v1 v1.67.0 // indirect
-	pegasus-cloud.com/aes/pegasusmsgqueueclient v1.5.0 // indirect
 )

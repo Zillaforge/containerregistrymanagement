@@ -8,13 +8,13 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/crm"
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
-	"pegasus-cloud.com/aes/meteringtoolkits/metering"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/mviper"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/containerregistrymanagementclient/crm"
+	"github.com/Zillaforge/containerregistrymanagementclient/pb"
+	"github.com/Zillaforge/meteringtoolkits/metering"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/mviper"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func SizeMetering() (err error) {

@@ -5,8 +5,8 @@ import (
 	proxyMid "ContainerRegistryManagement/middleware/proxy"
 
 	"github.com/gin-gonic/gin"
-	tkMid "pegasus-cloud.com/aes/toolkits/middleware"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	tkMid "github.com/Zillaforge/toolkits/middleware"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func enableRouter() *gin.Engine {

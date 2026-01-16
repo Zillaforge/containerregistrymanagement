@@ -1,4 +1,4 @@
-OWNER ?= ociscloud
+OWNER ?= Zillaforge
 PROJECT ?= ContainerRegistryManagement
 ABBR ?= crm
 IMAGE_NAME ?= container-registry-management
@@ -8,12 +8,12 @@ JOB_SCHEDULER_CONFIG_FILE_NAME ?= job-scheduler.yaml
 WORKDIR_NAME ?= ContainerRegistryManagement
 GOVERSION ?= 1.22.4
 OS ?= ubuntu
-ARCH ?= amd64
+ARCH ?= $(shell uname -m | sed 's/x86_64/amd64/' | sed 's/aarch64/arm64/')
 PREVERSION ?= 0.1.3
 VERSION ?= $(shell cat VERSION)
 PWD := $(shell pwd)
-GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
-GOPATH := $(shell go env GOPATH)
+# GO_PROXY ?= "https://proxy.golang.org,http://proxy.pegasus-cloud.com:8078"
+# GOPATH := $(shell go env GOPATH)
 
 # Release Mode could be dev or prod,
 # dev: default, will add commit id to version
@@ -60,7 +60,7 @@ release:
 	@make set-version
 	@mkdir -p tmp
 	@rm -rf tmp/$(OS)
-	@docker run --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD):/home/$(WORKDIR_NAME) -w /home/$(WORKDIR_NAME) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
+	@docker run --name build-env -v $(PWD):/home/$(WORKDIR_NAME) -w /home/$(WORKDIR_NAME) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make OS=$(OS) build
 	@docker rm -f build-env
 	@mkdir tmp/$(OS)
 	@mv tmp/$(PROJECT)* tmp/$(OS)
@@ -70,7 +70,7 @@ release-image:
 	@make set-version
 	@rm -rf build/scratch_image/tmp
 	@rm -rf tmp/container
-	@docker run --name build-env -e GOPROXY=$(GO_PROXY) -e GOSUMDB="off" --network=host -v $(PWD):/home/$(WORKDIR_NAME) -w /home/$(WORKDIR_NAME) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
+	@docker run --name build-env -v $(PWD):/home/$(WORKDIR_NAME) -w /home/$(WORKDIR_NAME) $(OWNER)/golang:$(GOVERSION)-$(OS)-$(ARCH) make build-container
 	@docker rm -f build-env
 	@mkdir -p tmp/container
 	@docker rmi -f $(OWNER)/$(IMAGE_NAME):$(RELEASE_VERSION)
@@ -89,20 +89,16 @@ push-image:
 
 .PHONY: start
 start:
-	@go env -w GOPROXY=$(GO_PROXY)
-	@go env -w GOSUMDB="off"
-	@go run main.go -c etc/$(CONFIG_FILE_NAME) serve
+# 	@go run main.go -c etc/$(CONFIG_FILE_NAME) serve
+	@go run main.go -c docker-compose/etc/crm.yaml serve
 
 .PHONY: start-proxy
 start-proxy:
-	@go env -w GOPROXY=$(GO_PROXY)
-	@go env -w GOSUMDB="off"
-	@go run main.go -c etc/$(CONFIG_FILE_NAME) --proxy-config etc/$(PROXY_CONFIG_FILE_NAME) proxy serve
+# 	@go run main.go -c etc/$(CONFIG_FILE_NAME) --proxy-config etc/$(PROXY_CONFIG_FILE_NAME) proxy serve
+	@go run main.go -c docker-compose/etc/crm.yaml --proxy-config docker-compose/etc/crm-proxy.yaml proxy serve
 
 .PHONY: start-job-scheduler
 start-job-scheduler:
-	@go env -w GOPROXY=$(GO_PROXY)
-	@go env -w GOSUMDB="off"
 	@go run main.go -c etc/$(CONFIG_FILE_NAME) --job-scheduler-config etc/$(JOB_SCHEDULER_CONFIG_FILE_NAME) job-scheduler serve
 
 .PHONY: init
@@ -118,19 +114,19 @@ start-dev-env:
 
 .PHONY: start-dev-service
 start-dev-service: docker-compose/service/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate; done
+	@for f in $^; do ARCH=$(ARCH) COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-service" up -d --no-recreate || true ; done
 
 .PHONY: start-harbor-system
 start-harbor-system: docker-compose/system/harbor/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate  || true; done
 
 .PHONY: start-dev-system
 start-dev-system: docker-compose/system/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate || true ; done
 
 .PHONY: start-dev-persistent
 start-dev-persistent: docker-compose/persistent/docker-compose.*.yaml
-	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate; done
+	@for f in $^; do COMPOSE_IGNORE_ORPHANS=True docker-compose -f $${f} -p "pegasus-system" up -d --no-recreate --no-start || true ; done
 
 .PHONY: stop-dev-env # Stop and Remove current service only
 stop-dev-env:

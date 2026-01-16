@@ -3,7 +3,7 @@ package registry
 import (
 	"ContainerRegistryManagement/modules/registry/common"
 
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
+	"github.com/Zillaforge/containerregistrymanagementclient/pb"
 )
 
 type Method struct {

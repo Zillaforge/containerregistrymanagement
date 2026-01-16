@@ -8,8 +8,8 @@ import (
 
 	"github.com/go-redis/redis/v8"
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	kitUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/toolkits/tracer"
+	kitUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func (h *Handler) StartConsumer(ctx context.Context, input *eventConsumeCom.StartConsumerInput) {

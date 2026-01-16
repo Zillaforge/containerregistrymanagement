@@ -12,6 +12,8 @@ services:
     ports:
       - "3306:3306"
   pegasus-cloud-phpmyadmin:
+    profiles:
+      - ${PHPMYADMIN_DISABLE:-}  
     image: phpmyadmin/phpmyadmin
     container_name: mariadb-phpmyadmin
     environment:

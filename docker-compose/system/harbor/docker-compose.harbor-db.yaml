@@ -11,7 +11,7 @@ services:
       - SETGID
       - SETUID
     volumes:
-      - pegasus-cloud-harbor-data:/var/lib/postgresql/data:z
+      - pegasus-cloud-harbor-data:/var/lib/postgresql/data
     networks:
       pegasus-cloud-network:
         ipv4_address: 172.40.115.0

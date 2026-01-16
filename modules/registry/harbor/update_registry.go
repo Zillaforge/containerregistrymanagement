@@ -9,8 +9,8 @@ import (
 	"strconv"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/toolkits/tracer"
-	tkUtils "pegasus-cloud.com/aes/toolkits/utilities"
+	"github.com/Zillaforge/toolkits/tracer"
+	tkUtils "github.com/Zillaforge/toolkits/utilities"
 )
 
 func (h *HarborProvider) UpdateRegistry(ctx context.Context, input *hComm.UpdateRegistryInput) (output *hComm.UpdateRegistryOutput, err error) {

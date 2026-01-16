@@ -7,9 +7,9 @@ import (
 
 	cnt "ContainerRegistryManagement/constants"
 
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/flatten"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/flatten"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func ExtractProjectExtraKey(extra []byte) (string, error) {

@@ -6,7 +6,7 @@ import (
 	eventConsumeCom "ContainerRegistryManagement/modules/eventconsume/common"
 	"fmt"
 
-	"pegasus-cloud.com/aes/toolkits/tracer"
+	"github.com/Zillaforge/toolkits/tracer"
 )
 
 var _allowedEvents map[string]bool

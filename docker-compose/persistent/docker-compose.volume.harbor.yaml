@@ -1,7 +1,7 @@
 services: 
   pegauss-cloud-harbor-data:
     container_name: harbor-data
-    image: ociscloud/debugger:1.0.2
+    image: ${OWNER}/debugger:1.0.2
     volumes:
       - pegasus-cloud-harbor-data:/mnt
     networks: 

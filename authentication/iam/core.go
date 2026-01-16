@@ -3,7 +3,7 @@ package iam
 import (
 	"ContainerRegistryManagement/services"
 
-	"pegasus-cloud.com/aes/pegasusiamclient/iam"
+	"github.com/Zillaforge/pegasusiamclient/iam"
 )
 
 type Input struct {

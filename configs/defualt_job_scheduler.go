@@ -3,8 +3,8 @@ package configs
 import (
 	cnt "ContainerRegistryManagement/constants"
 
-	tkCfg "pegasus-cloud.com/aes/toolkits/configs"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	tkCfg "github.com/Zillaforge/toolkits/configs"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func InitJobScheduler() {

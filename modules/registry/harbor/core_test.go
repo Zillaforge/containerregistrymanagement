@@ -4,9 +4,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/suite"
-	tkCfg "pegasus-cloud.com/aes/toolkits/configs"
-	"pegasus-cloud.com/aes/toolkits/mviper"
-	tests "pegasus-cloud.com/aes/toolkits/testing"
+	tkCfg "github.com/Zillaforge/toolkits/configs"
+	"github.com/Zillaforge/toolkits/mviper"
+	tests "github.com/Zillaforge/toolkits/testing"
 )
 
 type mockHarbor struct {

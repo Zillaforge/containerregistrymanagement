@@ -4,7 +4,7 @@ import (
 	"ContainerRegistryManagement/modules/registry/common"
 	"time"
 
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/pb"
+	"github.com/Zillaforge/containerregistrymanagementclient/pb"
 )
 
 type Method struct {

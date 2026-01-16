@@ -13,10 +13,10 @@ import (
 	"syscall"
 
 	"go.uber.org/zap"
-	"pegasus-cloud.com/aes/containerregistrymanagementclient/crm"
-	"pegasus-cloud.com/aes/meteringtoolkits/metering"
-	tkErr "pegasus-cloud.com/aes/toolkits/errors"
-	"pegasus-cloud.com/aes/toolkits/mviper"
+	"github.com/Zillaforge/containerregistrymanagementclient/crm"
+	"github.com/Zillaforge/meteringtoolkits/metering"
+	tkErr "github.com/Zillaforge/toolkits/errors"
+	"github.com/Zillaforge/toolkits/mviper"
 )
 
 func RunJobScheduler() {
